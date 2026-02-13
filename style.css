@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap');
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== BODY WITH BACKGROUND IMAGE ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+      rgba(255,255,255,0.4),
+      rgba(240,248,255,0.4)
+    ),
+    url("images/background.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  background-color: #e6efff;
+}
+
+/* ===== GLASSY TODO CARD ===== */
+.todo-app {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.15)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  width: 380px;
+  padding: 32px 28px;
+  border-radius: 28px;
+
+  /* Premium depth */
+  box-shadow:
+    0 30px 60px rgba(30, 80, 160, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.todo-app:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 40px 80px rgba(30, 80, 160, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #1f4f86;
+  letter-spacing: 0.4px;
+  margin-bottom: 6px;
+}
+
+/*.title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 8px;
+  background: #9ec5ff;
+  opacity: 0.9;
+  filter: blur(6px);
+  border-radius: 999px;
+}*/
+
+.date {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4f79a8;
+  letter-spacing: 0.3px;
+}
+
+/* INPUT GROUP */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+/* Top full-width task input */
+.todo-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid #c7dbf7;
+  font-size: 14px;
+  color: #2f4f6f;
+  outline: none;
+}
+
+/* Bottom row container */
+.input-bottom-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+
+/* ADD BUTTON */
+.add-btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #9ec5ff, #b8d7ff);
+  color: #1f3f66;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(80, 130, 200, 0.25);
+}
+
+/* TODO LIST */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* TODO ITEM */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 18px;
+  border: 1px solid rgba(150, 190, 255, 0.25);
+
+  box-shadow: 0 8px 18px rgba(120, 160, 220, 0.2);
+  transition: all 0.25s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(120, 160, 220, 0.28);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #7faeff;
+}
+
+/* TODO TEXT */
+.todo-text {
+  flex: 1;
+  font-size: 14.5px;
+  color: #2e4e73;
+}
+
+/* DELETE BUTTON */
+.todo-item button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.todo-item button:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* COMPLETED STATE */
+.todo-item.completed {
+  background: linear-gradient(135deg, #edf3ff, #f9fbff);
+  border-color: rgba(120, 160, 220, 0.12);
+  box-shadow: 0 6px 14px rgba(90, 130, 190, 0.14);
+}
+
+.todo-item.completed .todo-text {
+  opacity: 0.5;
+  color: #6f8fb3;
+  text-decoration: line-through;
+}
+.empty-state {
+  text-align: center;
+  font-size: 14px;
+  color: #6d8fb5;
+  opacity: 0.7;
+  margin-top: 18px;
+}
+.todo-date,
+.todo-time {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #c7dbf7;
+  font-size: 13px;
+  outline: none;
+  background: rgba(255,255,255,0.7);
+  color: #2f4f6f;
+}
+
+.todo-date:focus,
+.todo-time:focus {
+  border-color: #8fb7f3;
+  box-shadow: 0 0 0 3px rgba(143, 183, 243, 0.3);
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Todo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="todo-app">
+
+    <div class="header">
+      <h1 class="title">My To-Do List</h1>
+      <p class="date" id="current-date">Today</p>
+    </div>
+
+   <div class="input-group">
+  <input 
+    type="text" 
+    id="todo-input"
+    class="todo-input"
+    placeholder="Write your task here…" 
+    aria-label="Add a new task"
+  />
+
+ <div class="input-bottom-row">
+  <input type="date" id="todo-date" class="todo-date" />
+  <input type="time" id="todo-time" class="todo-time" />
+  <button class="add-btn" type="button">Add</button>
+</div>
+
+</div>
+
+
+    <ul class="todo-list" id="todo-list">
+      <li class="empty-state">No tasks yet ✨</li>
+      <!-- tasks will be injected by JS -->
+    </ul>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
