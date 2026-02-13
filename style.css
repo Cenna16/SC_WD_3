@@ -19,7 +19,7 @@ body {
       rgba(255,255,255,0.4),
       rgba(240,248,255,0.4)
     ),
-    url("images/background.jpg");
+    url("background.jpg");
 
   background-size: cover;
   background-position: center;
@@ -228,4 +228,5 @@ body {
 .todo-time:focus {
   border-color: #8fb7f3;
   box-shadow: 0 0 0 3px rgba(143, 183, 243, 0.3);
+
 }
